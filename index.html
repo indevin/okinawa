@@ -13,7 +13,7 @@
   --paper:#FFFFFF;
   --deep:#0A3550;
   --deep-2:#2D5670;
-  --muted:#5F7A89;
+  --muted:#4C6676;
   --lagoon:#12A6B0;
   --lagoon-d:#0B7F88;
   --shallow:#CDEFEC;
@@ -27,7 +27,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--foam);color:var(--deep);font-family:var(--body);font-size:16px;line-height:1.6}
+body{margin:0;background:var(--foam);color:var(--deep);font-family:var(--body);font-size:18.5px;line-height:1.6}
 button,input{font:inherit;color:inherit}
 a{color:var(--lagoon-d)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
@@ -36,82 +36,89 @@ a{color:var(--lagoon-d)}
 /* ---------- Hero ---------- */
 .hero{position:relative;margin:0 -18px;padding:28px 22px 74px;color:#fff;overflow:hidden;
   background:
-    radial-gradient(120% 80% at 85% 0%, #7FE3DA 0%, rgba(127,227,218,0) 55%),
-    linear-gradient(170deg,#1BC0C3 0%,#0E8FA6 45%,#0A3550 100%);}
+    linear-gradient(180deg,rgba(6,40,70,.55) 0%,rgba(6,40,70,.18) 45%,rgba(6,40,70,.45) 100%),
+    url("img/cover.webp") 50% 62%/cover no-repeat,
+    #0E5FA6;
+  text-shadow:0 2px 10px rgba(0,25,50,.45);}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.hero-label{font-size:14px;opacity:.9}
-.countdown{font-family:var(--num);text-align:right;line-height:1.1}
+.hero-label{font-size:16.5px;opacity:.9}
+.countdown{margin-left:auto;font-family:var(--num);text-align:right;line-height:1.1}
+.hero-title{position:relative}
+.hero-title .countdown{position:absolute;right:0;bottom:18px}
 .countdown b{display:block;font-size:34px;font-weight:800}
-.countdown span{font-size:13px;opacity:.9;font-family:var(--body)}
-.hero h1{font-family:var(--num);font-weight:800;font-size:clamp(64px,19vw,104px);letter-spacing:-.04em;line-height:.86;margin:26px 0 10px;
-  color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.95);}
-.hero h1 em{font-style:normal;color:#fff;-webkit-text-stroke:0}
-.hero-dates{font-family:var(--num);font-size:20px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.hero-dates small{font-family:var(--body);font-size:14px;font-weight:500;opacity:.9}
+.countdown span{font-size:15.5px;opacity:.9;font-family:var(--body)}
+.hero h1{font-family:var(--num);font-weight:800;font-size:clamp(52px,16vw,96px);letter-spacing:-.04em;line-height:.9;margin:4px 0 10px;
+  color:#fff;-webkit-text-stroke:0;}
+.hero h1 em{font-style:normal;color:#fff;-webkit-text-stroke:0;font-family:var(--body);font-weight:900;letter-spacing:.04em;display:inline-block;margin-top:8px}
+.hero-dates{font-family:var(--num);font-size:22.5px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hero-dates small{font-family:var(--body);font-size:16.5px;font-weight:500;opacity:.9}
 .hero-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:46px;display:block}
 
 /* ---------- Route strip (day selector) ---------- */
-.route{position:relative;margin:-38px 0 18px;background:var(--paper);border-radius:var(--r-lg);padding:14px 10px 12px;
-  box-shadow:0 10px 30px -18px rgba(10,53,80,.45)}
+.route{position:relative;margin:-38px -18px 18px;background:var(--paper);border-radius:0;border-bottom:1px solid var(--line);padding:12px 10px;
+  box-shadow:none}
 .route-line{position:absolute;left:12%;right:12%;top:33px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 11px)}
-.route-days{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
-.rday{background:none;border:0;padding:4px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
+.route-days{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rday{background:var(--foam);border:1px solid var(--line);padding:9px 2px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:var(--r-sm);transition:background .2s}
+.route-line{display:none}
 .rdot{width:26px;height:26px;border-radius:50%;background:var(--paper);border:2px solid var(--line);display:grid;place-items:center;
-  font-family:var(--num);font-size:12px;font-weight:800;color:var(--muted);transition:transform .2s}
-.rdate{font-family:var(--num);font-weight:600;font-size:15px;line-height:1.1}
-.rarea{font-size:11.5px;color:var(--muted);white-space:nowrap}
-.rday[aria-selected="true"] .rdot{background:var(--deep);border-color:var(--deep);color:#fff;transform:scale(1.12)}
-.rday[aria-selected="true"] .rarea{color:var(--deep);font-weight:700}
-.rday .today{font-size:10px;background:var(--sun);color:var(--deep);border-radius:99px;padding:0 6px;font-weight:700}
+  font-family:var(--num);font-size:14px;font-weight:800;color:var(--muted);transition:transform .2s}
+.rdate{font-family:var(--num);font-weight:600;font-size:clamp(13px,3.9vw,17px);line-height:1.1;white-space:nowrap}
+.rarea{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.rday[aria-selected="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.rday[aria-selected="true"] .rdot{background:#fff;border-color:#fff;color:var(--deep)}
+.rday[aria-selected="true"] .rarea{color:#fff;font-weight:700}
+.rday .today{font-size:11px;background:var(--sun);color:var(--deep);border-radius:99px;padding:0 6px;font-weight:700}
 
 /* ---------- Day header ---------- */
-.day-head{margin:6px 2px 14px}
-.day-head h2{font-size:23px;line-height:1.3;margin:0 0 6px;font-weight:900;letter-spacing:.01em}
-.day-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:14px}
+.day-head{margin:22px 2px 22px}
+.day-head h2{font-size:25px;line-height:1.3;margin:0 0 10px;font-weight:900;letter-spacing:.01em}
+.day-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:16.5px}
 .day-meta b{color:var(--deep);font-weight:700}
-.note{display:flex;gap:10px;background:#FFF6DB;border-radius:var(--r-md);padding:11px 13px;margin:12px 0 4px;font-size:14.5px;line-height:1.55}
+.note{display:flex;gap:10px;background:#FFF6DB;border-radius:var(--r-md);padding:11px 13px;margin:12px 0 4px;font-size:17px;line-height:1.55}
 .note.alert{background:#FFE9EA}
 .note .ic{flex:0 0 auto;width:20px;height:20px;margin-top:1px}
 
 /* ---------- Timeline ---------- */
 .tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:61px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.stop{display:grid;grid-template-columns:48px 1fr;gap:0 26px;margin-bottom:12px;position:relative}
-.t-end{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:2px}
-.stop-time{font-family:var(--num);font-weight:600;font-size:15px;text-align:right;padding-top:13px;color:var(--deep-2);font-variant-numeric:tabular-nums}
-.stop::after{content:"";position:absolute;left:55px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--lagoon)}
+.tl::before{content:"";position:absolute;left:62px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.stop{display:grid;grid-template-columns:52px 1fr;gap:0 22px;margin-bottom:12px;position:relative}
+.t-end{display:block;font-size:15.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.stop-time{font-family:var(--num);font-weight:600;font-size:17.5px;text-align:right;padding-top:13px;color:var(--deep-2);font-variant-numeric:tabular-nums}
+.stop::after{content:"";position:absolute;left:56px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--lagoon)}
 .stop.move::after{border-color:var(--line);background:var(--line)}
 .stop.hop{margin:-6px 0 6px}
 .stop.hop::after{display:none}
-.hop-b{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:2px 6px;background:var(--foam);color:var(--muted);font-size:13px;font-weight:500;position:relative;left:-32px}
+.hop-b{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:2px 6px;background:var(--foam);color:var(--muted);font-size:15.5px;font-weight:500;position:relative;left:-32px}
 .hop-b svg{width:14px;height:14px;flex:none}
 .card{background:var(--paper);border-radius:var(--r-md);border:1px solid var(--line);overflow:hidden}
 .card summary{list-style:none;cursor:pointer;padding:12px 14px 12px 14px;display:flex;align-items:center;gap:10px}
 .card summary::-webkit-details-marker{display:none}
 .card-t{flex:1;min-width:0}
-.card-t h3{margin:0;font-size:16.5px;line-height:1.35;font-weight:700}
-.card-t .sub{font-size:13px;color:var(--muted);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 8px;line-height:1.6}
+.card-t h3{margin:0;font-size:19px;line-height:1.35;font-weight:700}
+.card-t .sub{font-size:15.5px;color:var(--muted);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 9px;line-height:1.6;white-space:nowrap}
+.card-t h3 .tag{margin-left:8px;vertical-align:3px}
 .tag.opt{background:transparent;color:var(--muted);border:1.5px dashed var(--line);margin-left:6px}
 .tag.spot{background:var(--shallow);color:var(--lagoon-d)}
 .tag.food{background:#FFF0C2;color:#8A5A00}
-.tag.shop{background:#E4E9FB;color:#3446A8}
+.tag.shop{background:#E4E9FB;color:#3446A8;border:0;border-radius:99px;padding:1px 9px;margin-bottom:0}
 .tag.move{background:#EDF1F3;color:var(--muted)}
 .tag.stay{background:#F1E6FA;color:#6A3B8C}
 .chev{width:22px;height:22px;flex:0 0 auto;transition:transform .25s;color:var(--muted)}
 details[open] .chev{transform:rotate(180deg)}
 .card-b{padding:0 14px 14px;border-top:1px dashed var(--line);margin:0 0 0}
-.card-b p{margin:12px 0 0;font-size:15px;line-height:1.7}
-.info{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.card-b p{margin:12px 0 0;font-size:17.5px;line-height:1.7}
+.info{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:16.5px}
 .info dt{color:var(--muted)}
 .info dd{margin:0}
-.sec-t{font-size:13px;font-weight:700;color:var(--lagoon-d);margin:14px 0 4px}
-.tips{margin:0;padding-left:18px;font-size:14.5px;line-height:1.65}
+.sec-t{font-size:15.5px;font-weight:700;color:var(--lagoon-d);margin:14px 0 4px}
+.tips{margin:0;padding-left:18px;font-size:17px;line-height:1.65}
 .tips li{margin:3px 0}
 .foods{list-style:none;margin:0;padding:0}
-.foods li{padding:8px 0;border-bottom:1px solid #EEF4F5;font-size:14.5px}
+.foods li{padding:8px 0;border-bottom:1px solid #EEF4F5;font-size:17px}
 .foods li:last-child{border-bottom:0}
-.foods b{display:block;font-size:15px}
+.foods b{display:block;font-size:17.5px}
 .foods span{color:var(--muted)}
 .btn-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .view-seg{margin:0 0 16px}
@@ -127,60 +134,81 @@ details[open] .chev{transform:rotate(180deg)}
 .mapsvg .pin.on text{fill:var(--deep)}
 .mapsvg .inset-land{fill:#fff;stroke:var(--lagoon-d);stroke-width:.8}
 .mapsvg .inset-box{fill:var(--sun);fill-opacity:.35;stroke:var(--deep);stroke-width:1.2}
-.map-legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 14px 0;font-size:12.5px;color:var(--muted)}
+.map-legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 14px 0;font-size:14.5px;color:var(--muted)}
 .map-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.map-note{padding:4px 14px 12px;font-size:12.5px;color:var(--muted)}
+.map-note{padding:4px 14px 12px;font-size:14.5px;color:var(--muted)}
 .mapshot{display:block;position:relative}.mapshot img{display:block;width:100%;height:auto}
-.mapshot span{position:absolute;right:10px;bottom:10px;background:var(--deep);color:#fff;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:99px}
+.mapshot span{position:absolute;right:10px;bottom:10px;background:var(--deep);color:#fff;font-size:14.5px;font-weight:700;padding:6px 10px;border-radius:99px}
 .map-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;padding-right:12px}
 .mapsvg.inset{width:46px;height:60px;background:none}
-.dayroute{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 10px;width:100%;padding:13px 16px;font-size:15.5px}
+.dayroute{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 10px;width:100%;padding:13px 16px;font-size:18px}
 .legs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .legs li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--paper);border-radius:var(--r-md);padding:10px 10px 10px 12px;border:2px solid transparent;scroll-margin-top:80px}
 .legs li.on{border-color:var(--sun)}
 .legs .n{width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:800 13px var(--num)}
 .legs .n.food{background:var(--coral)}.legs .n.sh{background:var(--lagoon-d)}
-.legs .lt{font-weight:700;font-size:15px;line-height:1.35}
-.legs .drv{display:block;font-size:12px;font-weight:700;color:var(--lagoon-d);margin-bottom:2px}
-.legs .lt small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;font-family:var(--num)}
-.legs .go{padding:8px 12px;font-size:13.5px;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.legs .lt{font-weight:700;font-size:17.5px;line-height:1.35}
+.legs .drv{display:block;font-size:14px;font-weight:700;color:var(--lagoon-d);margin-bottom:2px}
+.legs .lt small{display:block;font-weight:500;color:var(--muted);font-size:14.5px;font-family:var(--num)}
+.legs .go{padding:8px 12px;font-size:16px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:8px 14px;font-size:16.5px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
 .btn.primary{background:var(--deep);color:#fff}
 .btn.ghost{background:var(--shallow);color:var(--lagoon-d)}
-.move-line{padding:11px 0;color:var(--muted);font-size:14px}
+.move-line{padding:11px 0;color:var(--muted);font-size:16.5px}
 
 /* ---------- Section pages ---------- */
 .page{display:none}
 .page.on{display:block}
 .page-h{padding:26px 2px 8px}
 .page-h h2{font-size:28px;margin:0;font-weight:900}
-.page-h p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.page-h p{margin:4px 0 0;color:var(--muted);font-size:17px}
 .block{background:var(--paper);border-radius:var(--r-lg);border:1px solid var(--line);padding:18px;margin:14px 0}
-.block h3{margin:0 0 10px;font-size:18px;font-weight:900}
-.block p{margin:8px 0;font-size:15px}
-.block ul{margin:6px 0;padding-left:20px;font-size:15px}
+.block h3{margin:0 0 10px;font-size:20.5px;font-weight:900}
+.block p{margin:8px 0;font-size:17.5px}
+.block ul{margin:6px 0;padding-left:20px;font-size:17.5px}
 .block li{margin:5px 0}
-.src{font-size:12px;color:var(--muted);margin-top:10px}
+.tip-tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 -18px;padding:14px 18px 10px;background:var(--foam);border-bottom:1px solid var(--line)}
+.tip-tabs button{border:1px solid var(--line);background:var(--paper);border-radius:var(--r-sm);padding:11px 0;font-size:17.5px;font-weight:700;color:var(--deep);cursor:pointer}
+.tip-tabs button:active{background:var(--deep);border-color:var(--deep);color:#fff}
+#p-tips .block{scroll-margin-top:76px}
+.food-tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 -18px 6px;padding:12px 18px 10px;background:var(--foam);border-bottom:1px solid var(--line)}
+.food-tabs button{border:1px solid var(--line);background:var(--paper);border-radius:var(--r-sm);padding:8px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--deep)}
+.food-tabs b{font-size:17.5px;line-height:1.2}
+.food-tabs span{font-family:var(--num);font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.food-tabs button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.food-tabs button[aria-pressed="true"] span{color:#fff}
+#foodList{scroll-margin-top:84px}
+.food-tabs .ftype{grid-column:1/-1;grid-template-columns:repeat(4,1fr);margin:4px 0 0}
+.food-tabs .ftype button{border:0;background:none;display:block;border-radius:99px;padding:7px 0;font-size:16px;font-weight:700;color:var(--muted)}
+.food-tabs .ftype button[aria-pressed="true"]{background:var(--paper);color:var(--deep);box-shadow:0 2px 8px -4px rgba(10,53,80,.35)}
+.check li>span{font-size:17.5px}
+.check li>span small{display:block;color:var(--muted);font-size:15.5px}
+.src{font-size:14px;color:var(--muted);margin-top:10px}
 
 /* weather */
 .temps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0 4px}
 .temp{background:var(--foam);border-radius:var(--r-md);padding:12px 10px;text-align:center}
 .temp b{display:block;font-family:var(--num);font-size:30px;font-weight:800;line-height:1.1}
-.temp span{font-size:12.5px;color:var(--muted)}
+.temp span{font-size:14.5px;color:var(--muted)}
 .temp.warm b{color:#D9822B}
 .temp.cool b{color:var(--lagoon-d)}
 .temp.wind b{color:var(--deep-2)}
+.tchart{display:block;width:100%;height:auto;margin:4px 0 2px}
+.tchart text{font-family:var(--num);font-weight:700}
 .layers{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
-.layer{flex:1 1 100px;border-radius:var(--r-md);padding:10px 12px;background:var(--foam);font-size:14px}
-.layer b{display:block;font-size:15px}
+.layer{flex:1 1 100px;border-radius:var(--r-md);padding:10px 12px;background:var(--foam);font-size:16.5px}
+.layer b{display:block;font-size:17.5px}
+.layers.flow{flex-direction:column;gap:22px}
+.layers.flow .layer{flex:none;position:relative}
+.layers.flow .layer:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-21px;transform:translateX(-50%);color:var(--lagoon-d);font-weight:800;font-size:17.5px;line-height:20px}
 
 /* checklist */
 .block .check{list-style:none;margin:0;padding:0}
 .check li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #EEF4F5}
 .check li:last-child{border-bottom:0}
 .check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--lagoon);flex:0 0 auto}
-.check label{font-size:15px;cursor:pointer}
-.check label small{display:block;color:var(--muted);font-size:13px}
+.check label{font-size:17.5px;cursor:pointer}
+.check label small{display:block;color:var(--muted);font-size:15.5px}
 .check input:checked + label{color:var(--muted);text-decoration:line-through}
 .urgent{color:var(--coral);font-weight:700}
 
@@ -188,37 +216,41 @@ details[open] .chev{transform:rotate(180deg)}
 .flight{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #EEF4F5}
 .flight:last-of-type{border-bottom:0}
 .flight .pt b{display:block;font-family:var(--num);font-size:26px;font-weight:800;line-height:1}
-.flight .pt span{font-size:13px;color:var(--muted)}
+.flight .pt span{font-size:15.5px;color:var(--muted)}
 .flight .pt.r{text-align:right}
-.flight .mid{font-size:12px;color:var(--muted);text-align:center}
+.flight .mid{font-size:14px;color:var(--muted);text-align:center}
 .flight .mid svg{display:block;margin:0 auto}
 
 /* ---------- Dictionary ---------- */
 .search{position:relative;margin:10px 0 10px}
-.search input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:12px 16px 12px 42px;font-size:16px}
+.search input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:12px 16px 12px 42px;font-size:18.5px}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:var(--r-sm);padding:9px 12px 8px;min-width:78px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--deep)}
+.chip svg{width:24px;height:24px;flex:none;color:var(--lagoon-d)}
+.chip[aria-pressed="true"] svg{color:#fff}
 .chip[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
 .phrases{list-style:none;margin:6px 0 0;padding:0}
 .ph{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:8px;display:flex;align-items:stretch}
-.ph-main{flex:1;padding:11px 14px;background:none;border:0;text-align:left;cursor:pointer;min-width:0}
-.ph-zh{font-size:13.5px;color:var(--muted)}
-.ph-ja{font-family:var(--jp);font-size:19px;font-weight:700;line-height:1.4;margin:1px 0}
-.ph-ro{font-size:13px;color:var(--lagoon-d);font-family:var(--num)}
-.ph-en{font-size:13px;color:var(--muted)}
+.ph-main{flex:1;padding:11px 14px;background:none;border:0;text-align:left;cursor:pointer;min-width:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 12px;align-items:center}
+.ph-l,.ph-r{min-width:0}
+.ph-r{text-align:right}
+.ph-zh{font-size:17px;color:var(--muted);line-height:1.4}
+.ph-en{font-size:20px;font-weight:700;color:var(--deep);line-height:1.35;margin-top:2px}
+.ph-ja{font-family:var(--jp);font-size:16px;font-weight:700;line-height:1.4;color:var(--deep-2)}
+.ph-ro{font-size:13.5px;color:var(--lagoon-d);font-family:var(--num);line-height:1.35;margin-top:2px}
 .ph-say{flex:0 0 52px;border:0;border-left:1px solid var(--line);background:none;cursor:pointer;color:var(--lagoon-d);display:grid;place-items:center;border-radius:0 var(--r-md) var(--r-md) 0}
 .ph-say:active{background:var(--shallow)}
-.cat-h{font-size:14px;font-weight:700;color:var(--muted);margin:16px 2px 8px}
+.cat-h{font-size:16.5px;font-weight:700;color:var(--muted);margin:16px 2px 8px}
 .empty{color:var(--muted);text-align:center;padding:30px 0}
 
 /* show-to-staff overlay */
 .show{position:fixed;inset:0;background:var(--deep);color:#fff;z-index:50;display:none;flex-direction:column;justify-content:center;padding:30px 26px;text-align:center}
 .show.on{display:flex}
 .show-ja{font-family:var(--jp);font-weight:700;font-size:clamp(34px,10vw,56px);line-height:1.35;margin:0}
-.show-zh{margin-top:18px;font-size:16px;opacity:.85}
-.show-hint{position:absolute;top:18px;left:0;right:0;font-size:13px;opacity:.7}
+.show-zh{margin-top:18px;font-size:18.5px;opacity:.85}
+.show-hint{position:absolute;top:18px;left:0;right:0;font-size:15.5px;opacity:.7}
 .show-btns{display:flex;gap:10px;justify-content:center;margin-top:30px}
 .show .btn{background:#fff;color:var(--deep)}
 .show .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
@@ -227,18 +259,18 @@ details[open] .chev{transform:rotate(180deg)}
 .conv{background:var(--paper);border-radius:var(--r-lg);border:1px solid var(--line);padding:6px 18px 18px;margin-top:12px}
 .field{padding:14px 0 10px;border-bottom:1px solid var(--line)}
 .field:last-of-type{border-bottom:0}
-.field label{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:500}
+.field label{display:flex;justify-content:space-between;font-size:16.5px;color:var(--muted);font-weight:500}
 .field .amt{display:flex;align-items:baseline;gap:8px}
 .field .cur{font-family:var(--num);font-size:30px;font-weight:800;color:var(--lagoon)}
 .field input{width:100%;border:0;background:none;font-family:var(--num);font-size:44px;font-weight:800;padding:2px 0;letter-spacing:-.02em;color:var(--deep);min-width:0}
 .field input:focus{outline:none}
 .field:focus-within{border-bottom-color:var(--lagoon)}
-.swapline{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:13.5px;color:var(--muted)}
+.swapline{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:16px;color:var(--muted)}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
-.quick button{border:1px solid var(--line);background:var(--foam);border-radius:var(--r-sm);padding:9px 0;font-family:var(--num);font-weight:600;font-size:15px;cursor:pointer}
+.quick button{border:1px solid var(--line);background:var(--foam);border-radius:var(--r-sm);padding:9px 0;font-family:var(--num);font-weight:600;font-size:17.5px;cursor:pointer}
 .quick button:active{background:var(--shallow)}
-.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;background:var(--foam);border-radius:var(--r-md);font-size:14.5px}
-.toggle small{display:block;color:var(--muted);font-size:12.5px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;background:var(--foam);border-radius:var(--r-md);font-size:17px}
+.toggle small{display:block;color:var(--muted);font-size:14.5px}
 .switch{position:relative;width:48px;height:28px;flex:0 0 auto}
 .switch input{opacity:0;width:0;height:0;position:absolute}
 .switch span{position:absolute;inset:0;background:#C6D7DB;border-radius:99px;transition:.2s;cursor:pointer}
@@ -246,76 +278,84 @@ details[open] .chev{transform:rotate(180deg)}
 .switch input:checked + span{background:var(--lagoon)}
 .switch input:checked + span::before{transform:translateX(20px)}
 .switch input:focus-visible + span{outline:3px solid var(--sun);outline-offset:2px}
-.rate-box{margin-top:14px;font-size:14px}
+.rate-box{margin-top:14px;font-size:16.5px}
 .rate-now{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.rate-now b{font-family:var(--num);font-size:20px}
-.rate-status{font-size:12.5px;color:var(--muted);margin-top:2px}
+.rate-now b{font-family:var(--num);font-size:22.5px}
+.rate-status{font-size:14.5px;color:var(--muted);margin-top:2px}
 .rate-edit{display:flex;gap:8px;margin-top:10px}
-.rate-edit input{flex:1;border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 12px;font-family:var(--num);font-size:16px;min-width:0}
-.ref{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
+.rate-edit input{flex:1;border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 12px;font-family:var(--num);font-size:18.5px;min-width:0}
+.ref{width:100%;border-collapse:collapse;font-size:17.5px;margin-top:4px}
 .ref td{padding:8px 4px;border-bottom:1px solid #EEF4F5;font-family:var(--num);font-variant-numeric:tabular-nums}
 .ref td:last-child{text-align:right;color:var(--deep-2)}
-.ref small{font-family:var(--body);color:var(--muted);font-size:12.5px;margin-left:6px}
+.ref small{font-family:var(--body);color:var(--muted);font-size:14.5px;margin-left:6px}
 
 /* ---------- Food picks ---------- */
 .seg{display:grid;grid-template-columns:1fr 1fr;background:#E3EEF0;border-radius:99px;padding:4px;margin:10px 0 6px}
-.seg button{border:0;background:none;border-radius:99px;padding:10px 0;font-weight:700;font-size:15px;cursor:pointer;color:var(--muted)}
+.seg button{border:0;background:none;border-radius:99px;padding:10px 0;font-weight:700;font-size:17.5px;cursor:pointer;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--paper);color:var(--deep);box-shadow:0 2px 8px -4px rgba(10,53,80,.35)}
-.seg-desc{font-size:14px;color:var(--muted);margin:4px 2px 0}
-.reserve-box{background:var(--deep);color:#fff;border-radius:var(--r-lg);padding:16px 18px;margin:14px 0 4px}
-.reserve-box h3{margin:0 0 4px;font-size:17px;font-weight:900}
-.reserve-box p{margin:0 0 8px;font-size:13.5px;opacity:.8}
-.rv{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(255,255,255,.14)}
-.rv input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--sun);flex:0 0 auto}
-.rv label{flex:1;font-size:15px;cursor:pointer;line-height:1.45}
-.rv label small{display:block;font-size:12.5px;opacity:.75}
+.seg-desc{font-size:16.5px;color:var(--muted);margin:4px 2px 0}
+.reserve-box{background:#FFF7E8;color:#4A2E12;border:1px solid #F0DDB8;border-radius:var(--r-lg);padding:16px 18px;margin:14px 0 4px}
+.reserve-box h3{margin:0 0 4px;font-size:19.5px;font-weight:900}
+.reserve-box p{margin:0 0 8px;font-size:16px;opacity:.8}
+.rv{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed rgba(138,90,0,.25)}
+.rv-d>summary{list-style:none;cursor:pointer}
+.rv-d>summary::-webkit-details-marker{display:none}
+.rv-d .chev{color:#A8834F;margin-top:2px}
+.rv-b{padding:0 0 12px 0;font-size:16px}
+.rv-b img{display:block;width:100%;height:auto;border-radius:var(--r-sm);margin-top:4px}
+.rv-b .ph-none{margin:0;padding:12px;border:1.5px dashed rgba(138,90,0,.3);border-radius:var(--r-sm);opacity:.75;font-size:15.5px}
+.rv-b .info{margin-top:10px}
+.rv-b .info dt{color:#9A7A50}
+.rv input{width:22px;height:22px;margin:2px 0 0;accent-color:#B5541E;flex:0 0 auto}
+.rv label{flex:1;font-size:17.5px;cursor:pointer;line-height:1.45}
+.rv label small{display:block;font-size:14.5px;opacity:.75}
 .rv input:checked + label{opacity:.55;text-decoration:line-through}
-.fday{font-family:var(--num);font-weight:800;font-size:15px;color:var(--deep-2);margin:20px 2px 8px;display:flex;align-items:baseline;gap:8px}
-.fday span{font-family:var(--body);font-weight:500;font-size:13px;color:var(--muted)}
+.fday{font-family:var(--num);font-weight:800;font-size:17.5px;color:var(--deep-2);margin:20px 2px 8px;display:flex;align-items:baseline;gap:8px}
+.fday span{font-family:var(--body);font-weight:500;font-size:15.5px;color:var(--muted)}
 .shop{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:13px 14px;margin-bottom:8px}
 .shop-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.shop h4{margin:0;font-size:16.5px;line-height:1.35}
-.shop .jp{font-family:var(--jp);font-size:13px;color:var(--muted)}
-.cat{display:inline-block;vertical-align:2px;margin-right:6px;font-size:12px;font-weight:700;line-height:1;padding:4px 8px;border-radius:6px;background:var(--foam);color:var(--deep,#0B5F6E);border:1px solid rgba(11,95,110,.18)}
+.shop h4{margin:0;font-size:19px;line-height:1.35}
+.shop .jp{font-family:var(--jp);font-size:15.5px;color:var(--muted)}
+.cat{display:inline-block;vertical-align:2px;margin-right:6px;font-size:14px;font-weight:700;line-height:1;padding:4px 8px;border-radius:6px;background:var(--foam);color:var(--deep,#0B5F6E);border:1px solid rgba(11,95,110,.18)}
 .hopts{display:grid;gap:10px;margin:6px 0 4px}
 .hopt{border:1px solid rgba(10,53,80,.14);border-radius:14px;padding:12px 14px;background:var(--foam)}
 .hopt-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-.hopt-h b{font-size:15px;color:var(--deep)}
-.hopt-tag{font-size:12px;font-weight:700;color:#fff;background:#0E8FA6;border-radius:99px;padding:2px 9px}
-.hopt-p{width:100%;font-size:13px;font-weight:700;color:#B5541E}
-.hopt ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.65;color:var(--ink,#16324A)}
+.hopt-h b{font-size:17.5px;color:var(--deep)}
+.hopt-tag{font-size:14px;font-weight:700;color:#fff;background:#0E8FA6;border-radius:99px;padding:2px 9px}
+.hopt-p{width:100%;font-size:15.5px;font-weight:700;color:#B5541E}
+.hopt ul{margin:8px 0 0;padding-left:18px;font-size:16px;line-height:1.65;color:var(--ink,#16324A)}
 .hopt-a{display:flex;gap:8px;margin-top:10px}
-.hopt-a a{font-size:13px;font-weight:700;color:var(--deep);text-decoration:none;border:1px solid rgba(10,53,80,.2);border-radius:99px;padding:5px 12px;background:#fff}
+.hopt-a a{font-size:15.5px;font-weight:700;color:var(--deep);text-decoration:none;border:1px solid rgba(10,53,80,.2);border-radius:99px;padding:5px 12px;background:#fff}
 .backup{margin:8px 0 24px;padding:16px;border:1.5px dashed rgba(10,53,80,.22);border-radius:18px;background:#fff}
-.backup h3{margin:0 0 4px;font-size:16px;color:var(--deep)}
-.backup>p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.backup h3{margin:0 0 4px;font-size:18.5px;color:var(--deep)}
+.backup>p{margin:0 0 10px;font-size:15.5px;color:var(--muted)}
 .backup .bk{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(10,53,80,.08)}
-.backup .bk b{display:block;font-size:15px;color:var(--deep)}
-.backup .bk span{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:2px}
-.backup .bk a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--deep);text-decoration:none;border:1px solid rgba(10,53,80,.2);border-radius:99px;padding:5px 12px}
-.meal{flex:0 0 auto;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:#FFF0C2;color:#8A5A00;white-space:nowrap}
+.backup .bk b{display:block;font-size:17.5px;color:var(--deep)}
+.backup .bk span{display:block;font-size:15.5px;line-height:1.6;color:var(--muted);margin-top:2px}
+.backup .bk a{flex:0 0 auto;font-size:15.5px;font-weight:700;color:var(--deep);text-decoration:none;border:1px solid rgba(10,53,80,.2);border-radius:99px;padding:5px 12px}
+.meal{flex:0 0 auto;font-size:14px;font-weight:700;border-radius:99px;padding:2px 9px;background:#FFF0C2;color:#8A5A00;white-space:nowrap}
 .badge-rv.ok{background:#1E9E6A}
-.rv-count{float:right;font-size:13px;font-weight:700;color:var(--sun);margin-top:4px}
-.rv-tick{flex:0 0 auto;width:22px;height:22px;margin-top:2px;border-radius:6px;background:#22B573;color:#fff;font-size:15px;font-weight:800;line-height:22px;text-align:center}
-.bk-badge{display:inline-block;margin-left:8px;vertical-align:3px;font-size:12.5px;font-weight:700;color:#fff;background:#22B573;border-radius:99px;padding:2px 9px;line-height:1.4;white-space:nowrap}
+.rv-count{float:right;font-size:15.5px;font-weight:700;color:var(--sun);margin-top:4px}
+.rv-tick{flex:0 0 auto;width:22px;height:22px;margin-top:2px;border-radius:6px;background:#22B573;color:#fff;font-size:17.5px;font-weight:800;line-height:22px;text-align:center}
+.bk-badge{display:inline-block;margin-left:8px;vertical-align:3px;font-size:14.5px;font-weight:700;color:#fff;background:#22B573;border-radius:99px;padding:2px 9px;line-height:1.4;white-space:nowrap}
 .sub .ok{display:inline-block;color:#fff;background:#22B573;font-weight:700;border-radius:99px;padding:0 9px;line-height:1.7}
-.rv-ok{display:inline-block;margin-left:8px;font-style:normal;font-size:12px;font-weight:700;color:#0A3550;background:#7FE0B4;border-radius:99px;padding:1px 8px;vertical-align:2px}
-.badge-rv{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--coral);border-radius:99px;padding:1px 8px;margin-top:6px}
-.shop p{margin:8px 0 0;font-size:14.5px;line-height:1.65}
-.shop .info{margin-top:8px;font-size:13.5px}
+.rv-ok{display:inline-block;margin-left:8px;font-style:normal;font-size:14px;font-weight:700;color:#0A3550;background:#7FE0B4;border-radius:99px;padding:1px 8px;vertical-align:2px}
+.badge-rv{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--coral);border-radius:99px;padding:1px 8px;margin-top:6px}
+.shop p{margin:8px 0 0;font-size:17px;line-height:1.65}
+.shop .info{margin-top:8px;font-size:16px}
 .shop .btn-row{margin-top:10px}
-.shop .btn{padding:6px 12px;font-size:13px}
+.shop .btn{padding:6px 12px;font-size:15.5px}
 
 /* ---------- Bottom nav ---------- */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .nav-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;padding:6px 0;border-radius:12px}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:700;padding:6px 0;border-radius:12px}
 .nav a svg{width:24px;height:24px}
 .nav a[aria-current="page"]{color:var(--deep)}
 .nav a[aria-current="page"] svg{color:var(--lagoon)}
 
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:9px 16px;border-radius:99px;font-size:16.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
 .toast.on{opacity:1}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
@@ -340,11 +380,10 @@ details[open] .chev{transform:rotate(180deg)}
 <section class="page" id="p-itinerary" aria-label="行程">
   <header class="hero">
     <div class="hero-top">
-      <div class="hero-label">6 人・2 台車・5 天四夜</div>
-      <div class="countdown" id="countdown"></div>
+      
     </div>
-    <h1>OKI<br><em>NAWA</em></h1>
-    <div class="hero-dates">12.22 – 12.26 <small>2026 沖繩遊</small></div>
+    
+    <div class="hero-title"><h1>OKINAWA<br><em>沖繩</em></h1><div class="countdown" id="countdown"></div></div>
     <svg class="hero-wave" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 50 6, 90 6, 140 20 S 240 38, 290 22 S 370 8, 400 18 L400 46 L0 46 Z" fill="#F2F8F8"/></svg>
   </header>
 
@@ -364,87 +403,48 @@ details[open] .chev{transform:rotate(180deg)}
 <section class="page" id="p-food" aria-label="精選店家">
   <div class="page-h">
     <h2>精選店家</h2>
-    <p>照行程每天的路線挑的店，點導航就能出發。</p>
   </div>
-  <div class="seg" role="group" aria-label="切換版本">
-    <button type="button" data-v="tourist" aria-pressed="true">觀光客版</button>
-    <button type="button" data-v="local" aria-pressed="false">在地版</button>
-  </div>
-  <p class="seg-desc" id="segDesc"></p>
-  <div id="reserveBox"></div>
-  <details class="block" id="mustBlock" open>
-    <summary style="cursor:pointer;list-style:none"><h3 style="margin:0">沖繩必吃清單 <span id="mustCount" style="font-family:var(--num);font-size:15px;color:var(--lagoon-d)"></span></h3></summary>
-    <ul class="check" id="mustList" style="margin-top:8px"></ul>
-  </details>
+  <div class="food-tabs" id="foodTabs" role="group" aria-label="依每天的地區分類"></div>
   <div id="foodList"></div>
   <div class="src">營業時間和公休日以 2026 年 11 月查到的資料為準，小店常常會改，出發前一天再看一下 Google Maps。</div>
 </section>
 
 <!-- ================= 須知 ================= -->
 <section class="page" id="p-tips" aria-label="須知">
-  <div class="page-h">
-    <h2>出發前須知</h2>
-    <p>天氣、穿搭、開車和退稅，出發前看一遍。</p>
+  <div class="tip-tabs" id="tipTabs" role="group" aria-label="出發前須知：快速跳轉">
+    <button type="button" data-jump="t-tax">退稅</button>
+    <button type="button" data-jump="t-drive">開車</button>
+    <button type="button" data-jump="t-weather">氣溫</button>
+    <button type="button" data-jump="t-flight">航班</button>
   </div>
 
-  <div class="block">
-    <h3>出發前要辦好</h3>
-    <ul class="check" id="checklist"></ul>
-    <div class="src">勾選只會存在你自己的手機上。</div>
-  </div>
+
 
   <div class="block">
-    <h3>12 月底的沖繩天氣</h3>
-    <div class="temps">
-      <div class="temp warm"><b>21–23°</b><span>白天最高</span></div>
-      <div class="temp cool"><b>14–16°</b><span>早晚最低</span></div>
-      <div class="temp wind"><b>北風</b><span>體感會更冷</span></div>
-    </div>
-    <p>12 月開始吹東北季風，就算氣溫 18°C 左右，風大的時候體感可能只剩 10 幾度。雨不多，但陰天不少。殘波岬、萬座毛、古宇利大橋都在海邊，風會特別大。</p>
-    <div class="src">資料：氣象廳平年值整理（那霸 12 月）；實際天氣出發前一週再看預報。</div>
-  </div>
-
-  <div class="block">
-    <h3>怎麼穿</h3>
-    <p>洋蔥式穿法，室內外溫差大，商場和水族館裡會比較悶。</p>
-    <div class="layers">
-      <div class="layer"><b>裡面</b>短袖或薄長袖</div>
-      <div class="layer"><b>中間</b>薄針織、帽 T</div>
-      <div class="layer"><b>外面</b>防風外套（最重要）</div>
+    <h3 id="t-tax">購物退稅（2026/11/1 新制）</h3>
+    <p>先付<b>含稅價</b>，出境時才退。</p>
+    <div class="layers flow">
+      <div class="layer"><b>1 結帳</b>付含稅價，出示護照</div>
+      <div class="layer"><b>2 機場</b>託運行李前，到免稅機台刷護照</div>
+      <div class="layer"><b>3 退稅</b>海關確認後，店家退錢</div>
     </div>
     <ul>
-      <li>長褲、好走的鞋。岬角和海岸步道是岩石地形。</li>
-      <li>太陽還是很大：太陽眼鏡、防曬乳要帶。</li>
-      <li>帽子在海邊容易被吹走，選有帽繩的。</li>
-      <li>不會下水，泳衣不用帶。</li>
+      <li>可以退：有「Tax-free」標誌的店，同一家店同一天買滿 <b>¥5,000（未稅）</b>。</li>
+      <li>不用留發票：結帳出示護照，購買紀錄會連到護照。收據還是留著備查。</li>
+      <li>怎麼知道退了：多半退到結帳時登記的信用卡，帳單出現退款就是退好了。</li>
+      <li>退稅的東西放在好拿的地方，海關可能抽查。</li>
+      <li>先註冊 Visit Japan Web，會比較快。</li>
     </ul>
   </div>
 
   <div class="block">
-    <h3>航班</h3>
-    <div class="flight">
-      <div class="pt"><b>06:35</b><span>12/22 桃園 TPE｜IT230</span></div>
-      <div class="mid"><svg width="22" height="22"><use href="#i-plane"/></svg>去程</div>
-      <div class="pt r"><b>08:55</b><span>那霸 OKA</span></div>
-    </div>
-    <div class="flight">
-      <div class="pt"><b>21:30</b><span>12/26 那霸 OKA｜IT233</span></div>
-      <div class="mid"><svg width="22" height="22" style="transform:scaleX(-1)"><use href="#i-plane"/></svg>回程</div>
-      <div class="pt r"><b>22:05</b><span>桃園 TPE（台灣時間）</span></div>
-    </div>
-    <p style="font-size:14px;color:var(--muted)">日本比台灣快 1 小時。回程 18:00 還車，約 18:30 到航廈（要辦退稅）。</p>
-  </div>
-
-  <div class="block">
-    <h3>開車（兩台車）</h3>
+    <h3 id="t-drive">開車（兩台車）</h3>
     <ul>
       <li>日本是<b>靠左行駛</b>、右駕。轉彎時特別注意對向車道。</li>
       <li>要帶：<b>台灣駕照正本＋日文譯本</b>（監理站辦）＋護照。缺一個就不能取車。</li>
       <li>租車時確認兩台都有 <b>ETC 卡</b>，走沖繩自動車道比較快。</li>
       <li>還車前要加滿油。跟店員說「レギュラー満タン」（一般汽油加滿），詞典的「開車」類有。</li>
       <li>一般道路速限多半只有 40–60 km/h，測速照相不少。</li>
-      <li>兩台車在 LINE 開「位置分享」，每段先約好下一個停車場當集合點。</li>
-      <li>導航輸入電話號碼或 Mapcode 最準。行程裡每一站都有「Google Maps 導航」按鈕。</li>
     </ul>
   </div>
 
@@ -461,22 +461,39 @@ details[open] .chev{transform:rotate(180deg)}
     </dl>
     <ul>
       <li>接駁：國際線出關後走到<b>國內線航廈 3 樓 4 號出口</b>等免費接駁車，每 30 分鐘一班，約 15 分鐘到店。</li>
-      <li>要開車的人都要登記為駕駛，並在訂車網站上傳駕照、日文譯本、護照。沒登記的人開車出事，保險不賠。</li>
       <li>ETC 卡要另外付費租借。</li>
-      <li>12/15 前取消免費，之後會收取消費。</li>
     </ul>
   </div>
 
   <div class="block">
-    <h3>退稅新制（2026/11/1 起）</h3>
-    <p>日本免稅改成「<b>先付錢、出境時再退</b>」：</p>
-    <ul>
-      <li>在 Outlet、唐吉訶德等免稅店結帳時，先付<b>含稅價</b>。要出示護照。</li>
-      <li>買的東西要在 90 天內帶出境。到那霸機場後，<b>託運行李之前</b>先到免稅手續機台辦理，海關確認後才退稅。</li>
-      <li>如果被抽到要檢查，海關會要看實物，所以退稅的東西先不要包死在行李最裡面。</li>
-      <li>先註冊 Visit Japan Web，入境和退稅都會比較快。</li>
-    </ul>
-    <div class="src">資料：日本觀光廳「リファンド方式」說明。</div>
+    <h3 id="t-weather">12 月底的沖繩天氣</h3>
+    <svg class="tchart" viewBox="0 0 320 158" role="img" aria-label="12 月底一天的氣溫：早上約 15°，下午 2 點最高約 23°，晚上降到約 16°">
+      <line x1="30" y1="130" x2="310" y2="130" stroke="var(--line)" stroke-width="1.5"/>
+      <path d="M30 104.6 L82.5 79.2 L135 45.4 L170 36.9 L222.5 62.3 L275 87.7 L310 96.2 L310 130 L30 130Z" fill="var(--shallow)"/>
+      <polyline points="30,104.6 82.5,79.2 135,45.4 170,36.9 222.5,62.3 275,87.7 310,96.2" fill="none" stroke="var(--lagoon-d)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="30" cy="104.6" r="5" fill="var(--lagoon-d)"/>
+      <circle cx="170" cy="36.9" r="5" fill="#D9822B"/>
+      <circle cx="292.5" cy="92" r="5" fill="var(--lagoon-d)"/>
+      <text x="36" y="121" font-size="16" fill="var(--lagoon-d)">早上 15°</text>
+      <text x="170" y="24" font-size="17" text-anchor="middle" fill="#D9822B">下午最高 23°</text>
+      <text x="304" y="119" font-size="16" text-anchor="end" fill="var(--lagoon-d)">晚上 16°</text>
+      <g font-size="13.5" fill="var(--muted)" text-anchor="middle"><text x="30" y="150">6 點</text><text x="82.5" y="150">9 點</text><text x="135" y="150">12 點</text><text x="187.5" y="150">15 點</text><text x="240" y="150">18 點</text><text x="292.5" y="150">21 點</text></g>
+    </svg>
+  </div>
+
+  <div class="block">
+    <h3 id="t-flight">航班</h3>
+    <div class="flight">
+      <div class="pt"><b>06:35</b><span>12/22 桃園 TPE｜IT230</span></div>
+      <div class="mid"><svg width="22" height="22"><use href="#i-plane"/></svg>去程</div>
+      <div class="pt r"><b>08:55</b><span>那霸 OKA</span></div>
+    </div>
+    <div class="flight">
+      <div class="pt"><b>21:30</b><span>12/26 那霸 OKA｜IT233</span></div>
+      <div class="mid"><svg width="22" height="22" style="transform:scaleX(-1)"><use href="#i-plane"/></svg>回程</div>
+      <div class="pt r"><b>22:05</b><span>桃園 TPE（台灣時間）</span></div>
+    </div>
+    <p style="font-size:14px;color:var(--muted)">日本比台灣快 1 小時。回程 18:00 還車，約 18:30 到航廈（要辦退稅）。</p>
   </div>
 
   <div class="block">
@@ -484,7 +501,6 @@ details[open] .chev{transform:rotate(180deg)}
     <ul>
       <li>電壓 100V，插頭跟台灣一樣（A 型扁頭），不用轉接頭。</li>
       <li>緊急電話：<b>110</b> 警察｜<b>119</b> 救護車、消防。</li>
-      <li>小店、漁市、麵包店常常只收現金，日圓現金要備著。</li>
     </ul>
   </div>
 </section>
@@ -493,7 +509,7 @@ details[open] .chev{transform:rotate(180deg)}
 <section class="page" id="p-phrasebook" aria-label="常用詞典">
   <div class="page-h">
     <h2>常用詞典</h2>
-    <p>點一句可以放大給店員看；按右邊喇叭念出日文。</p>
+    <p>點一句可以放大給店員看。</p>
   </div>
   <div class="search">
     <svg width="20" height="20"><use href="#i-search"/></svg>
@@ -573,7 +589,7 @@ const DAYS = [
  { date:"12/22", dow:"二", iso:"2026-12-22", area:"南部", title:"輕鬆逛街：瀨長島、Outlet",
    route:"那霸機場 → 豐見城一帶（三個點都在 10 分鐘車程內）", stay:"Hotel Grand Consort Naha（那霸・縣廳前）",
    backup:[{name:"DMM Kariyushi 水族館", jp:"DMMかりゆし水族館", t:"Outlet 旁邊 iias 沖繩豐崎裡的新型水族館，開車 4 分鐘（1.4 km）。影像燈光展示，可以走在大水槽上方的透明地板。大人 ¥2,800，週二 19:00 閉館、18:00 最後入館。Outlet 提早逛完再去。"}],
-   note:{t:"早班機起床很早。Outlet 逛到 18:00，直接回那霸入住、走路去吃晚餐。"},
+   note:{t:"04:30 前到桃園機場。租車接駁每 30 分一班，ポーたま派一人排就好。Outlet 18:00 準時走。"},
    stops:[
     {time:"06:35", kind:"move", name:"桃園機場出發（IT230）", tag:"move", sub:"08:55 抵達那霸機場國際線",
      tips:["建議 04:30 前到桃園機場。","入境前先在 Visit Japan Web 拿到 QR code，過海關比較快。"]},
@@ -617,10 +633,10 @@ const DAYS = [
      tips:["訂 19:30：18:45 到飯店、30 分鐘辦好入住和停車，走 11 分鐘到。坐下 15 分鐘就是 19:45 那場，之後 20:30、21:15 還會再唱。","演出費官網沒寫，訂位時確認。","已透過 Google 地圖訂好：12/22（二）19:30，6 人。"],
      map:"島唄ライブ おばぁの家 海音 国際通り"}
    ]},
- { date:"12/23", dow:"三", iso:"2026-12-23", area:"中部", title:"美式街區、海岬與萬座毛夕陽",
+ { date:"12/23", dow:"三", iso:"2026-12-23", area:"中部", title:"美式氛圍：美國村與燈塔夕陽",
    route:"那霸 → 北谷 → 讀谷 → 恩納 → 名護", stay:"名護（さくらのファミリア／Hotel Te's 二選一）",
    backup:[{name:"宮城海岸", jp:"宮城海岸 北谷", t:"美國村往北開車 7–10 分（2.6 km）的岩礁海岸。12 月不下水，沿海堤散步拍照約 30 分鐘。美國村提早逛完的話再加。"}],
-   note:{t:"美國村待久一點，殘波岬只看斷崖（燈塔 16:00 停止入場，趕不上）。萬座毛 17:25 到，剛好看 17:45 左右的夕陽，再到附近吃阿古豬涮涮鍋。"},
+   note:{t:"15:20 一定要離開美國村，傍晚停車場會塞。殘波岬燈塔 16:00 停止入場，只看斷崖。萬座毛日落約 17:45，看完就走。"},
    stops:[
     {time:"09:30", kind:"stop", name:"早餐：いつでも朝ごはん 本店", jp:"いつでも朝ごはん 本店", tag:"food", stay:"約 40 分鐘", sub:"09:30 退房出發，行李先放車上",
      intro:"國際通旁邊的沖繩家庭式早餐店，ゆし豆腐（嫩豆腐湯）、沖繩麵、味噌湯定食都有，坐下來好好吃一頓再上路。",
@@ -666,30 +682,48 @@ const DAYS = [
      ],
      foods:[["Blue Seal 名護店","睡前吃冰淇淋，營業到 22:00。"]]}
    ]},
- { date:"12/24", dow:"四", iso:"2026-12-24", area:"北部", title:"鯨鯊、跨海大橋、聖誕夜阿古豬",
+ { date:"12/24", dow:"四", iso:"2026-12-24", area:"北部", title:"寧靜放鬆：美麗海水族館與海景",
    route:"名護 → 本部 → 古宇利島 → 那霸", stay:"那霸兩晚（Royal Park Iconic／Grand Consort 二選一）",
-   note:{t:"開車最多的一天。花人逢週四公休，午餐改吃古宇利蝦蝦飯（內用到 15:00），吃完回程停古宇利大橋拍照。"},
+   note:{t:"水族館早上就要到：09:10 到停車場、09:25 前到海豚潟湖排餵食，賣完就沒有。回那霸最慢 1 小時 40 分，15:30 一定要從ブセナ出發，才趕得上 18:00 在燦的晚餐。"},
    stops:[
-    {time:"09:40", kind:"stop", name:"PANCHORI-NA 麵包店", jp:"パンチョリーナ", tag:"food", stay:"20 分鐘", sub:"09:30 退房出發，先買早餐",
+    {time:"07:55", kind:"move", name:"退房出發", tag:"move", sub:"今天要早起，開到麵包店約 5–9 分"},
+    {time:"08:05", kind:"stop", name:"PANCHORI-NA 麵包店", jp:"パンチョリーナ", tag:"food", stay:"15 分鐘", sub:"買早餐帶上車吃",
      intro:"名護市大中的小麵包店，品項非常多，尺寸小、好挑，甜的鹹的都有。櫃台有免費飲料。店裡沒有座位，買了帶上車吃。",
      info:[["營業","週二–週六 07:00–19:00（賣完為止）"],["公休","週日、週一、國定假日"]],
      tips:["早上去選擇最多。","帶現金比較保險。"],
      map:"パンチョリーナ 名護"},
-    {time:"10:40", kind:"stop", name:"美麗海水族館", jp:"沖縄美ら海水族館", tag:"spot", stay:"約 2 小時（12:30 離開）",
+    {time:"08:20", kind:"move", name:"開往水族館", tag:"move", sub:"開車 35–50 分・22.8 km，停 P7 停車場（Google，週四早上）"},
+    {time:"09:10", kind:"move", name:"抵達 P7 停車場，走到海豚潟湖", tag:"move", sub:"在水族館外面，走路約 10–15 分"},
+    {time:"09:25", end:"10:20", kind:"stop", name:"餵海豚（イルカ給餌体験）", jp:"イルカラグーン 沖縄美ら海水族館", tag:"spot", sub:"不能預約，賣完就沒了",
+     intro:"海豚潟湖（イルカラグーン）的餵食體驗，在水族館外面，不用門票。",
+     info:[["09:25","到「イルカ給餌体験受付」集合"],["09:30","用手機掃現場 QR code 拿號碼牌"],["10:00","回櫃台出示號碼牌、付款，餵海豚"],["費用","¥1,000／份，只收信用卡或 PayPay"]],
+     tips:["賣完就沒了，09:10 一定要準時到停車場。","可能因為天氣或動物狀況取消。"],
+     map:"イルカラグーン 沖縄美ら海水族館"},
+    {time:"10:30", end:"10:50", kind:"stop", name:"海豚秀（オキちゃん劇場）", jp:"オキちゃん劇場", tag:"spot", sub:"免費，約 20 分鐘",
+     intro:"就在海豚潟湖隔壁。10:20 先過去找位子。",
+     tips:["可能因為天氣或動物狀況取消。"],
+     map:"オキちゃん劇場"},
+    {time:"10:50", end:"12:15", kind:"stop", name:"美麗海水族館", jp:"沖縄美ら海水族館", tag:"spot", stay:"約 1 小時 25 分",
      intro:"招牌是超大水槽「黑潮之海」，可以看到鯨鯊和鬼蝠魟。水族館所在的海洋博公園裡，海豚表演（オキちゃん劇場）免費。",
      info:[["冬季","8:30–18:30（最後入館 17:30）"],["門票","大人 ¥2,180"],["停車","免費"]],
-     tips:["10 點人開始變多，大水槽前要找位置可以先往後站。","先在網路買電子票，入口掃 QR code 就能進場。","從名護過去約 40 分鐘。","水族館旁的備瀬フクギ並木有「福助の玉子焼き」，可以買厚蛋飯糰。"],
+     tips:["看完海豚再進館，大水槽「黑潮之海」人多的話先往後站。","先在網路買電子票，入口掃 QR code 就能進場。","水族館旁的備瀬フクギ並木有「福助の玉子焼き」，可以買厚蛋飯糰。"],
      map:"沖縄美ら海水族館"},
-    {time:"13:10", kind:"stop", name:"午餐：古宇利蝦蝦飯", jp:"KOURI SHRIMP", tag:"food", stay:"約 1 小時", sub:"內用只到 15:00",
+    {time:"12:55", kind:"stop", name:"午餐：古宇利蝦蝦飯", jp:"KOURI SHRIMP", tag:"food", stay:"約 50 分鐘", sub:"內用只到 15:00",
      intro:"夏威夷風蒜味蝦專賣店。大蝦用蒜香很重的香料炒，配白飯剛好。也有巴西莓碗。過了橋右轉就到。",
      info:[["營業","11:00–16:00（內用到 15:00，之後只能外帶）"],["公休","無休（臨時休會在 SNS 公告）"]],
      map:"KOURI SHRIMP 古宇利"},
-    {time:"14:15", kind:"stop", name:"古宇利大橋", jp:"古宇利大橋", tag:"spot", stay:"10–20 分鐘",
+    {time:"13:50", kind:"stop", name:"古宇利大橋", jp:"古宇利大橋", tag:"spot", stay:"約 10 分鐘",
      intro:"連接屋我地島和古宇利島，全長大約 2 公里的跨海大橋，兩邊都是透明的淺藍色海。橋頭有白沙灘，可以下去拍照。",
      tips:["橋上不能停車，到橋頭的停車場停好再拍。","時間夠的話，可以去島北邊的心形岩（ハートロック）。"],
      map:"古宇利大橋"},
-    {time:"14:30", kind:"move", name:"開回那霸", tag:"move", sub:"Google 預估 1 小時 20 分–2 小時 10 分・83.9 km，走沖繩自動車道"},
-    {time:"16:40", kind:"stop", name:"回那霸入住（兩晚）", tag:"stay", sub:"先辦入住、停車，休息一下",
+    {time:"14:00", kind:"move", name:"開往ブセナ海中公園", tag:"move", sub:"開車 35–50 分・25.5 km（回那霸順路）"},
+    {time:"14:50", end:"15:30", kind:"stop", name:"ブセナ海中公園 海中展望塔", jp:"ブセナ海中公園", tag:"spot", stay:"約 40 分鐘",
+     intro:"從岸邊走棧橋到海上的展望塔，沿螺旋梯下去，不用下水就能從窗戶看熱帶魚。",
+     info:[["營業","11–3 月 9:00–17:30（最後入場 17:00）"],["門票","海中展望塔 大人 ¥1,050"],["停車","免費"]],
+     tips:["玻璃底船（¥1,560，約 20 分鐘）時間不夠，這次先不排。","15:30 一定要出發回那霸。"],
+     map:"ブセナ海中公園"},
+    {time:"15:30", kind:"move", name:"開回那霸", tag:"move", sub:"開車 1 小時–1 小時 40 分・64.8 km，走沖繩自動車道"},
+    {time:"17:10", kind:"stop", name:"回那霸入住（兩晚）", tag:"stay", stay:"約 30 分鐘", sub:"放行李、停車，直接走去吃晚餐",
      intro:"12/24–26 兩晚，二選一還沒決定。",
      hotels:[
       {tag:"貴・市區", name:"The Royal Park Hotel Iconic Naha", jp:"ザ ロイヤルパークホテル アイコニック 那覇", url:"https://www.agoda.com/zh-tw/the-royal-park-hotel-iconic-naha/hotel/okinawa-main-island-jp.html", price:"NT$4,640／間・晚・高級雙床房",
@@ -703,9 +737,9 @@ const DAYS = [
      tips:["基本上是豬肉專門店，牛肉只有涮涮鍋的縣產和牛牛舌（8,000 円）。吃牛的人要先知道。","石燒和涮涮鍋想一起點，訂位時問「しゃぶしゃぶと石焼、両方頼めますか？」","飲料偏貴，小杯生啤約 800 円。"],
      map:"島豚・石焼 燦 那覇市松山2-7-3"}
    ]},
- { date:"12/25", dow:"五", iso:"2026-12-25", area:"那霸", title:"首里城正殿、鰻魚飯、國際通",
+ { date:"12/25", dow:"五", iso:"2026-12-25", area:"那霸", title:"沖繩文化：首里城、達摩寺、國際通",
    route:"那霸市區（車停飯店，國際通用走的）", stay:"那霸",
-   note:{t:"首里城正殿要先上網預約時段，建議訂 11:00 那一場。12/25 的票可能很搶，盡快訂。", alert:true},
+   note:{t:"09:30 開車出發，10:00 到首里城。鰻の琉紅 A 組 12:30、B 組 13:30 別遲到，鰻魚賣完就關。14:40 停車場集合。市場 2 樓越晚選擇越少，17:10 前到。"},
    stops:[
     {time:"09:00", kind:"stop", name:"早餐：ポーたま 牧志市場店", jp:"ポーたま 牧志市場店", tag:"food", stay:"約 30 分鐘", sub:"09:00 從飯店走過去（今天提早出門）",
      intro:"豬肉蛋飯糰專賣店，在牧志公設市場那一帶，有內用座位。這間有店舖限定口味（例如海葡萄），和機場店吃到的不一樣。",
@@ -718,8 +752,9 @@ const DAYS = [
      tips:["正殿以外的收費區不用預約。","開放時間以官網為準。"],
      map:"首里城公園"},
     {time:"12:10", kind:"move", name:"分兩組行動", tag:"move", sub:"鰻魚飯訂位人數有限，分兩組輪流",
-     tips:["A 組：走 8 分鐘（550 m）去鰻の琉紅，12:30–13:30 吃飯 → 走 9 分到達摩寺，約 13:40–14:10 → 走回首里城停車場。","B 組：走 10 分鐘（600 m）先去達摩寺，12:20–13:20 → 走 9 分到鰻の琉紅，13:30–14:30 吃飯 → 走 8 分回停車場。","14:40 兩組在首里城停車場集合。"]},
-    {time:"12:20", end:"14:10", kind:"stop", name:"達摩寺（西來院）", jp:"達磨寺 西来院", tag:"spot", stay:"每組約 30 分鐘–1 小時", sub:"B 組 12:20 先到；A 組 13:40 吃完過來",
+     intro:"A 組先吃飯、B 組先去達摩寺，照下面的時間離開，14:40 在首里城停車場集合。",
+info:[["A 組 12:10","從首里城出發，走 8 分（550 m），12:20 到鰻の琉紅"],["A 組 12:30","吃鰻魚飯，13:30 離開餐廳"],["A 組 13:40","走 9 分到達摩寺，逛到 14:10 離開"],["A 組 14:40","走回首里城停車場集合"],["B 組 12:10","從首里城出發，走 10 分（600 m），12:20 到達摩寺"],["B 組 13:20","離開達摩寺，走 9 分，13:30 到鰻の琉紅"],["B 組 13:30","吃鰻魚飯，14:30 離開餐廳"],["B 組 14:40","走 8 分回首里城停車場集合"]]},
+    {time:"12:20", end:"14:10", kind:"stop", name:"達摩寺（西來院）", jp:"達磨寺 西来院", tag:"spot", stay:"每組約 30 分鐘–1 小時", sub:"B 組 12:20–13:20（13:20 離開）；A 組 13:40–14:10（14:10 離開）",
      intro:"首里城附近的寺院，以達摩和金運祈福聞名。可以順便求一個招財御守。",
      map:"達磨寺 西来院 那覇"},
     {time:"12:30", kind:"stop", name:"午餐：鰻の琉紅 首里城前店", jp:"鰻の琉紅 首里城前店", tag:"food", end:"14:30", sub:"✓ 已訂位（A 組 12:30／B 組 13:30）",
@@ -740,9 +775,9 @@ const DAYS = [
      foods:[["福助の玉子焼き 市場本通り店","3 公分厚的玉子燒夾午餐肉的飯糰，只收現金。"],["歩（2F）","サーターアンダギー（沖繩炸甜甜圈）"],["1 樓加工品店","黑糖、苦瓜茶等伴手禮"]],
      map:"第一牧志公設市場"}
    ]},
- { date:"12/26", dow:"六", iso:"2026-12-26", area:"那霸", title:"神社、漁港早午餐、最後採買",
+ { date:"12/26", dow:"六", iso:"2026-12-26", area:"那霸", title:"沖繩文化：神社、漁港、在地店家",
    route:"那霸市區 → 還車 → 那霸機場", stay:"—",
-   note:{t:"18:00 在機場附近還車，搭接駁到航廈約 18:30。午晚餐 15:10 在國際通附近吃炸豬排，17:00 從市區出發去還車。機場餐廳 20:00 前後就停止點餐。", alert:true},
+   note:{t:"漁師食堂中午大排長龍，10:25 前到。とんかつ小やじ 18:00 關，6 人建議先訂。17:00 一定要出發去還車（週六傍晚塞，最慢 50 分），途中加滿油。到機場先辦退稅；機場餐廳 20:00 前後停止點餐。", alert:true},
    stops:[
     {time:"09:30", kind:"move", name:"退房出發", tag:"move", sub:"行李先放車上",
      tips:["之後去國際通時車子要另外找收費停車場。"]},
@@ -996,10 +1031,10 @@ const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeU
   const el = $("#countdown");
   if (now < dep){
     const d = Math.ceil((dep - now) / 86400000);
-    el.innerHTML = `<b>${d}</b><span>天後出發</span>`;
+    el.innerHTML = `<b>旅程第 -${d} 天</b>`;
   } else if (now <= back){
     const i = Math.floor((now - new Date("2026-12-22T00:00:00+08:00")) / 86400000) + 1;
-    el.innerHTML = `<b>Day ${Math.min(i,5)}</b><span>旅行中</span>`;
+    el.innerHTML = `<b>旅程第 ${Math.min(i,5)} 天</b>`;
   } else {
     el.innerHTML = `<b>完</b><span>下次再來</span>`;
   }
@@ -1030,6 +1065,7 @@ const LL = {
  "美麗海水族館":[26.69434,127.87801,"ChIJPZ5hUjH65DQR_p_dD3CmCOo"],
  "午餐：花人逢（披薩）":[26.66859,127.90081,"ChIJYVskQ2T55DQRiij0bcPlM6k"],
  "古宇利大橋":[26.68652,128.01727,"ChIJyy0FRAhZ5DQRIfztLp8vdWc"],
+ "ブセナ海中公園 海中展望塔":[26.53848,127.93489,"ChIJcTekltIB5TQRZBundTA3oqs"],
  "午餐：古宇利蝦蝦飯":[26.69683,128.01978,"ChIJcep34MxZ5DQR5VjNV0a8HWg"],
  "PARCO CITY":[26.26175,127.69818,"ChIJxZQf9gpr5TQRwLWyT5Osigc"],
  "晚餐：ちいかわレストラン":[26.26230,127.69853,"ChIJV7lEYABr5TQRnSc5mCzUM5Y"],
@@ -1066,7 +1102,7 @@ const DRIVE = {
  "殘波岬・燈塔":"開車 28–55 分・18.5 km",
  "萬座毛（看夕陽）":"開車 30–40 分・21.2 km",
  "晚餐：オーシャンBoo! 恩納萬座店":"開車 5–7 分・2.8 km",
- "美麗海水族館":"開車 30–40 分・19.9 km",
+ "美麗海水族館":"走路約 5–10 分（從海豚劇場到水族館入口）",
  "午餐：花人逢（披薩）":"開車 12–16 分・5 km",
  "古宇利大橋":"開車 3 分（回程順路）",
  "午餐：古宇利蝦蝦飯":"開車 35–40 分・20.5 km（經古宇利大橋）",
@@ -1086,7 +1122,7 @@ const DRIVE = {
  "那霸機場（IT233）":"接駁車 約 15 分"
 };
 /* 有 Google Maps 路線截圖的日子：顯示截圖；沒有的顯示示意圖 */
-const MAPIMG = {0:"maps/day1.webp"};
+const MAPIMG = {0:"maps/day1.webp",1:"maps/day2.webp",2:"maps/day3.webp",3:"maps/day4.webp",4:"maps/day5.webp"};
 const dirUrl = p => "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(p.jp||p.name) + "&destination_place_id=" + p.ll[2];
 function dayUrl(pts){
   const u = ["https://www.google.com/maps/dir/?api=1&travelmode=driving"];
@@ -1148,11 +1184,11 @@ function mapHTML(d){
       <path class="leg" d="${path}"/>
       ${pins}
     </svg>`}
-    <div class="map-foot">
+    ${img ? "" : `<div class="map-foot">
       <div>${img ? "" : `<div class="map-legend"><span><i style="background:var(--deep)"></i>景點・交通</span><span><i style="background:var(--coral)"></i>美食</span><span><i style="background:var(--lagoon-d)"></i>購物</span></div>`}
       <div class="map-note">${img ? "Google Maps 路線截圖，路況和時間以實際導航為準。右邊小圖的黃框是今天在本島的範圍。" : "線條只表示順序，實際道路照 Google Maps 走。右邊小圖的黃框是今天在本島的範圍。"}</div></div>
       <svg class="mapsvg inset" viewBox="0 0 ${iw} ${ih}" width="${iw}" height="${ih}" aria-hidden="true"><path class="inset-land" d="${land}"/><rect class="inset-box" x="${bx0.toFixed(1)}" y="${by0.toFixed(1)}" width="${Math.max(5,bx1-bx0).toFixed(1)}" height="${Math.max(5,by1-by0).toFixed(1)}" rx="1.5"/></svg>
-    </div>
+    </div>`}
   </div>
   <a class="btn primary dayroute" href="${dayUrl(pts)}" target="_blank" rel="noopener"><svg width="17" height="17"><use href="#i-pin"/></svg>用 Google Maps 開啟今天整條路線</a>
   <ol class="legs">${legs}</ol>`;
@@ -1172,8 +1208,8 @@ function renderRoute(){
   $("#routeDays").innerHTML = DAYS.map((d,i)=>`
     <button class="rday" role="tab" aria-selected="${i===curDay}" data-i="${i}">
       <span class="rdot">${i+1}</span>
-      <span class="rdate">${d.date}</span>
-      <span class="rarea">${d.dow}・${d.area}</span>
+      <span class="rdate">${d.date}(${d.dow})</span>
+      <span class="rarea">${d.area}</span>
       ${i===ti?'<span class="today">今天</span>':''}
     </button>`).join("");
 }
@@ -1201,7 +1237,7 @@ function stopHTML(s, hop){
   if (s.map) body.push(`<div class="btn-row"><a class="btn primary" href="${mapUrl(s.map)}" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#i-pin"/></svg>Google Maps 導航</a>${s.jp?`<button class="btn ghost" type="button" data-copy="${esc(s.jp)}">複製日文名</button>`:''}</div>`);
   const sub = [hop ? "上一段 "+esc(hop) : "", s.jp && s.jp!==s.name ? esc(s.jp) : "", s.stay ? "停留 "+esc(s.stay) : "", s.sub && !/^✓ 已訂位/.test(s.sub) ? esc(s.sub) : ""].filter(Boolean).join("｜");
   const hasBody = body.length > 0;
-  const head = `<div class="card-t"><h3>${s.opt?"選擇性：":""}${esc(s.tag==="food"?withCat(s.name,s.jp):s.name)}${s.sub&&/^✓ 已訂位/.test(s.sub)?`<span class="bk-badge">✓ 已訂位</span>`:""}</h3><div class="sub"><span class="tag ${s.tag}">${TAGS[s.tag]}</span>${sub?`<span>${sub}</span>`:''}</div></div>`;
+  const head = `<div class="card-t"><h3>${s.opt?"選擇性：":""}${esc(s.tag==="food"?withCat(s.name,s.jp):s.name)}<span class="tag ${s.tag}">${TAGS[s.tag]}</span>${s.sub&&/^✓ 已訂位/.test(s.sub)?`<span class="bk-badge">✓ 已訂位</span>`:""}</h3>${sub?`<div class="sub"><span>${sub}</span></div>`:''}</div>`;
   if (!hasBody) return `<li class="stop ${s.kind==='move'?'move':''}"><div class="stop-time">${esc(s.time)}${s.end?`<span class="t-end">~${esc(s.end)}</span>`:""}</div><div class="card"><div style="padding:12px 14px">${head}</div></div></li>`;
   return `<li class="stop ${s.kind==='move'?'move':''}"><div class="stop-time">${esc(s.time)}${s.end?`<span class="t-end">~${esc(s.end)}</span>`:""}</div>
     <details class="card"><summary>${head}<svg class="chev"><use href="#i-chev"/></svg></summary><div class="card-b">${body.join("")}</div></details></li>`;
@@ -1211,7 +1247,6 @@ function renderDay(){
   $("#dayView").innerHTML = `
     <div class="day-head">
       <h2>${esc(d.title)}</h2>
-      <div class="day-meta"><span>Day ${curDay+1}｜${d.date}（${d.dow}）</span><span>路線 <b>${esc(d.route)}</b></span><span>住宿 <b>${esc(d.stay)}</b></span></div>
       ${d.note?`<div class="note ${d.note.alert?'alert':''}"><svg class="ic" style="color:${d.note.alert?'var(--coral)':'#C98A00'}"><use href="#i-info"/></svg><span>${esc(d.note.t)}</span></div>`:''}
     </div>
     ${curView==="map" ? mapHTML(d) : `<ol class="tl">${d.stops.map((s,i)=>{
@@ -1246,27 +1281,60 @@ $("#dayView").addEventListener("click", async e=>{
 });
 
 /* ================= FOOD ================= */
+FOOD.yt = {desc:"這是你給的 YouTuber 推薦清單，依地區整理，標出跟哪天行程順路。店家簡介是我補的大概介紹，營業時間沒有逐家查，去之前先看 Google Maps。", days:[["那霸・國際通、牧志", "12/25–12/26 走路就到", [{"n": "那覇市第一牧志公設市場", "jp": "那覇市第一牧志公設市場", "c": "市場", "meal": "已在行程 12/25 晚", "t": "1 樓買海鮮、2 樓請食堂代煮。", "map": "那覇市第一牧志公設市場"}, {"n": "和牛専門店 ししや", "jp": "和牛専門店 ししや", "c": "和牛", "meal": "影片推薦", "t": "和牛專門店，吃牛的三位可以參考。", "map": "和牛専門店 ししや"}, {"n": "じーまーみ豆腐専門店 花商", "jp": "じーまーみ豆腐専門店 花商", "c": "豆腐", "meal": "影片推薦", "t": "花生豆腐（ジーマーミ豆腐）專賣，沖繩傳統小點。", "map": "じーまーみ豆腐専門店 花商"}, {"n": "コーヒースタンド小嶺", "jp": "コーヒースタンド小嶺", "c": "咖啡", "meal": "影片推薦", "t": "市場附近的小咖啡站。", "map": "コーヒースタンド小嶺"}, {"n": "サーターアンダギー歩", "jp": "サーターアンダギー歩", "c": "點心", "meal": "必吃清單裡有", "t": "沖繩炸甜甜圈（サーターアンダギー）專賣。", "map": "サーターアンダギー歩"}, {"n": "ポーたま 牧志市場店", "jp": "ポーたま 牧志市場店", "c": "飯糰", "meal": "已在行程 12/25 早", "t": "午餐肉蛋飯糰。", "map": "ポーたま 牧志市場店"}, {"n": "C&C BREAKFAST", "jp": "C&C BREAKFAST", "c": "早餐", "meal": "影片推薦", "t": "那霸的早午餐店。", "map": "C&C BREAKFAST"}, {"n": "Jef ジェフ サンライズ那覇店", "jp": "Jef ジェフ サンライズ那覇店", "c": "漢堡", "meal": "影片推薦", "t": "沖繩在地速食，苦瓜漢堡有名。", "map": "Jef ジェフ サンライズ那覇店"}, {"n": "那覇 国際通り商店街", "jp": "那覇 国際通り商店街", "c": "逛街", "meal": "已在行程 12/25", "t": "國際通商店街。", "map": "那覇 国際通り商店街"}, {"n": "Splash okinawa 1号店", "jp": "Splash okinawa 1号店", "c": "雜貨", "meal": "影片推薦", "t": "沖繩風格雜貨、伴手禮。", "map": "Splash okinawa 1号店"}, {"n": "Fontana Gelato", "jp": "Fontana Gelato", "c": "冰淇淋", "meal": "影片推薦", "t": "義式冰淇淋。", "map": "Fontana Gelato"}, {"n": "あっぱりしゃん", "jp": "あっぱりしゃん", "c": "小店", "meal": "影片推薦", "t": "影片推薦的那霸小店。", "map": "あっぱりしゃん"}, {"n": "沖縄そばの店 しむじょう", "jp": "沖縄そばの店 しむじょう", "c": "沖繩麵", "meal": "影片推薦", "t": "首里的老宅沖繩麵店，離首里城不遠。", "map": "沖縄そばの店 しむじょう"}]], ["浦添・港川外人住宅", "12/23 往北谷順路，在那霸和北谷中間", [{"n": "港川ステイツサイドタウン", "jp": "港川ステイツサイドタウン", "c": "逛街", "meal": "影片推薦", "t": "美軍舊宅改建的小店街區，拍照好看。", "map": "港川ステイツサイドタウン"}, {"n": "THE FLAVOR DESIGN® STORE \"OKINAWA\"", "jp": "THE FLAVOR DESIGN® STORE \"OKINAWA\"", "c": "服飾", "meal": "影片推薦", "t": "港川的選物店。", "map": "THE FLAVOR DESIGN® STORE \"OKINAWA\""}, {"n": "Vintage Shop American Wave", "jp": "Vintage Shop American Wave", "c": "古著", "meal": "影片推薦", "t": "美式古著店。", "map": "Vintage Shop American Wave"}, {"n": "ほうき星 港川本店", "jp": "ほうき星 港川本店", "c": "甜點", "meal": "影片推薦", "t": "港川的甜點店。", "map": "ほうき星 港川本店"}, {"n": "Cocoroar CAFE", "jp": "Cocoroar CAFE", "c": "咖啡", "meal": "影片推薦", "t": "港川的咖啡廳。", "map": "Cocoroar CAFE"}]], ["北谷・美國村", "12/23 美國村停 4 小時，可以從這裡挑", [{"n": "美浜タウンリゾート・アメリカンビレッジ", "jp": "美浜タウンリゾート・アメリカンビレッジ", "c": "逛街", "meal": "已在行程 12/23", "t": "美國村。", "map": "美浜タウンリゾート・アメリカンビレッジ"}, {"n": "A&W 美浜店", "jp": "A&W 美浜店", "c": "漢堡", "meal": "影片推薦", "t": "沖繩限定的美式速食，Root Beer 可以續杯。", "map": "A&W 美浜店"}, {"n": "日本製島ぞうり専門店 OKICHU／沖忠", "jp": "日本製島ぞうり専門店 OKICHU／沖忠", "c": "拖鞋", "meal": "影片推薦", "t": "日本製島草鞋（夾腳拖）專門店，可以當伴手禮。", "map": "日本製島ぞうり専門店 OKICHU／沖忠"}, {"n": "タコライスcafe きじむなぁ デポアイランド店", "jp": "タコライスcafe きじむなぁ デポアイランド店", "c": "塔可飯", "meal": "影片推薦", "t": "塔可飯（タコライス）名店的美國村分店。", "map": "タコライスcafe きじむなぁ デポアイランド店"}, {"n": "アメリカンデポ American Depot", "jp": "アメリカンデポ American Depot", "c": "雜貨", "meal": "影片推薦", "t": "美式雜貨、服飾。", "map": "アメリカンデポ American Depot"}, {"n": "ソーホー SOHO", "jp": "ソーホー SOHO", "c": "古著", "meal": "影片推薦", "t": "美國村裡的服飾店。", "map": "ソーホー SOHO"}]], ["讀谷", "12/23 殘波岬附近", [{"n": "BANTA CAFE バンタカフェ by 星野リゾート", "jp": "BANTA CAFE バンタカフェ by 星野リゾート", "c": "咖啡", "meal": "影片推薦", "t": "海邊斷崖上的咖啡廳，星野集團經營。", "map": "BANTA CAFE バンタカフェ by 星野リゾート"}]], ["名護・本部", "12/23 晚住名護、12/24 去水族館", [{"n": "ブセナ海中公園", "jp": "ブセナ海中公園", "c": "景點", "meal": "影片推薦", "t": "名護的海中公園，有海中展望塔和玻璃底船。", "map": "ブセナ海中公園"}, {"n": "グラス底ボート", "jp": "グラス底ボート", "c": "景點", "meal": "影片推薦", "t": "ブセナ海中公園的玻璃底船。", "map": "グラス底ボート"}, {"n": "海中展望塔", "jp": "海中展望塔", "c": "景點", "meal": "影片推薦", "t": "ブセナ海中公園的海中展望塔。", "map": "海中展望塔"}, {"n": "沖縄美ら海水族館", "jp": "沖縄美ら海水族館", "c": "景點", "meal": "已在行程 12/24", "t": "美麗海水族館。", "map": "沖縄美ら海水族館"}, {"n": "備瀬のフクギ並木", "jp": "備瀬のフクギ並木", "c": "景點", "meal": "影片推薦", "t": "水族館旁的福木林道，可以散步或騎腳踏車。", "map": "備瀬のフクギ並木"}, {"n": "Namiki Bike Rentals 並木レンタサイクル", "jp": "Namiki Bike Rentals 並木レンタサイクル", "c": "租腳踏車", "meal": "影片推薦", "t": "福木林道的腳踏車出租。", "map": "Namiki Bike Rentals 並木レンタサイクル"}]], ["瀨長島・南部", "12/22 瀨長島，南城較遠", [{"n": "瀬長島 ウミカジテラス", "jp": "瀬長島 ウミカジテラス", "c": "逛街", "meal": "已在行程 12/22", "t": "瀨長島海邊白色商店街。", "map": "瀬長島 ウミカジテラス"}, {"n": "Ice Terrace", "jp": "Ice Terrace", "c": "冰品", "meal": "影片推薦", "t": "ウミカジテラス裡的冰品店。", "map": "Ice Terrace"}, {"n": "幸せのパンケーキ ウミカジテラス 沖縄店", "jp": "幸せのパンケーキ ウミカジテラス 沖縄店", "c": "鬆餅", "meal": "已在行程 12/22", "t": "日本人氣鬆餅店。", "map": "幸せのパンケーキ ウミカジテラス 沖縄店"}, {"n": "氾濫バーガー チムフガス 瀬長島ウミカジテラス店", "jp": "氾濫バーガー チムフガス 瀬長島ウミカジテラス店", "c": "漢堡", "meal": "影片推薦", "t": "ウミカジテラス的大份量漢堡。", "map": "氾濫バーガー チムフガス 瀬長島ウミカジテラス店"}, {"n": "POSILLIPO cucina meridionale", "jp": "POSILLIPO cucina meridionale", "c": "義大利菜", "meal": "影片推薦", "t": "瀨長島附近的義大利餐廳。", "map": "POSILLIPO cucina meridionale"}, {"n": "瀬長島の子宝岩", "jp": "瀬長島の子宝岩", "c": "景點", "meal": "影片推薦", "t": "瀨長島的求子岩。", "map": "瀬長島の子宝岩"}, {"n": "Gangala ガンガラーの谷", "jp": "Gangala ガンガラーの谷", "c": "景點", "meal": "影片推薦", "t": "南城的鐘乳石洞峽谷，要預約導覽。", "map": "Gangala ガンガラーの谷"}, {"n": "ケイブカフェ CAVE CAFE", "jp": "ケイブカフェ CAVE CAFE", "c": "咖啡", "meal": "影片推薦", "t": "ガンガラーの谷入口、在鐘乳洞裡的咖啡廳。", "map": "ケイブカフェ CAVE CAFE"}]]]};
+
 let foodV = store.get("okn-foodv", "tourist");
 function shopHTML(s){
-  return `<div class="shop"><div class="shop-h"><div><h4>${esc(withCat(s.n,s.jp))}</h4>${s.jp&&s.jp!==s.n?`<div class="jp" lang="ja">${esc(s.jp)}</div>`:''}${s.bk?'<span class="badge-rv ok">✓ 已訂位</span>':s.rv?'<span class="badge-rv">要訂位</span>':''}</div><span class="meal">${esc(s.meal)}</span></div>
+  return `<div class="shop"><div class="shop-h"><div><h4>${esc(s.c?`${s.c} | ${s.n}`:withCat(s.n,s.jp))}</h4>${s.jp&&s.jp!==s.n?`<div class="jp" lang="ja">${esc(s.jp)}</div>`:''}${s.bk?'<span class="badge-rv ok">✓ 已訂位</span>':s.rv?'<span class="badge-rv">要訂位</span>':''}</div><span class="meal">${esc(s.meal)}</span></div>
     <p>${esc(s.t)}</p>
     ${s.info?`<dl class="info">${s.info.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`:''}
     <div class="btn-row"><a class="btn primary" href="${mapUrl(s.map)}" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-pin"/></svg>Google Maps</a><button class="btn ghost" type="button" data-copy="${esc(s.jp||s.n)}">複製日文名</button></div></div>`;
 }
+const FREG = [["south","南部","12/22"],["central","中部","12/23"],["north","北部","12/24"],["naha","那霸","12/25–26"]];
+let foodReg = store.get("okn-foodreg", "south");
+if (ti >= 0) foodReg = ["south","central","north","naha","naha"][ti];
+function foodSections(){
+  const out = [];
+  const add = (r,h,a,list)=>{ const l = list.filter(s=>!s.bk); if(l.length) out.push([r,h,a,l]); };
+  FOOD.tourist.days.forEach(([d,a,l],i)=>add(["south","central","north","naha","naha"][i],d,a,l));
+  const [ln, lcn, lmb] = FOOD.local.days;
+  add("naha", ln[0], ln[1], ln[2]);
+  add("central", "北谷", "", lcn[2].filter(s=>s.n==="みはま食堂"));
+  add("north", "名護", "", lcn[2].filter(s=>s.n!=="みはま食堂"));
+  add("north", lmb[0], lmb[1], lmb[2]);
+  FOOD.yt.days.forEach(([d,a,l],i)=>add(["naha","central","central","central","north","south"][i],d,a,l));
+  return out;
+}
+/* 食物類型：依分類判斷鹹食／甜食，非吃的放「逛街・景點」 */
+const FT_SWEET = ["鬆餅","冰品","冰淇淋","甜點","點心","咖啡","麵包"];
+const FT_OTHER = ["逛街","景點","雜貨","服飾","古著","拖鞋","租腳踏車","小店"];
+const ftOf = s => { const c = s.c || catOf(s.jp); return FT_OTHER.includes(c) ? "other" : FT_SWEET.includes(c) ? "sweet" : "salty"; };
+const FTYPE = [["all","全部"],["salty","鹹食"],["sweet","甜食"],["other","逛街・景點"]];
+let foodType = store.get("okn-foodtype", "all");
 function renderFood(){
-  const d = FOOD[foodV];
-  document.querySelectorAll("#p-food .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===foodV));
-  $("#segDesc").textContent = d.desc;
+  $("#foodTabs").innerHTML = FREG.map(([k,t,d])=>`<button type="button" data-r="${k}" aria-pressed="${k===foodReg}"><b>${t}</b><span>${d}</span></button>`).join("") + `<div class="seg ftype" role="group" aria-label="依食物類型">${FTYPE.map(([k,t])=>`<button type="button" data-ft="${k}" aria-pressed="${k===foodType}">${t}</button>`).join("")}</div>`;
+  const secs = foodSections().filter(x=>x[0]===foodReg).map(([r,h,a,l])=>[r,h,a,foodType==="all"?l:l.filter(s=>ftOf(s)===foodType)]).filter(x=>x[3].length);
+  $("#foodList").innerHTML = secs.length ? secs.map(([,h,a,l])=>`<div class="fday">${esc(h)}<span>${esc(a)}</span></div>${l.map(shopHTML).join("")}`).join("") : `<div class="empty">這一區沒有這類店家。</div>`;
+}
+$("#foodTabs").addEventListener("click", e=>{
+  const f = e.target.closest("[data-ft]");
+  if (f){ foodType = f.dataset.ft; store.set("okn-foodtype", foodType); renderFood(); if ($("#foodTabs").getBoundingClientRect().top <= 1) $("#foodList").scrollIntoView({block:"start"}); return; }
+  const b = e.target.closest("[data-r]"); if(!b) return;
+  foodReg = b.dataset.r; store.set("okn-foodreg", foodReg); renderFood();
+  if ($("#foodTabs").getBoundingClientRect().top <= 1) $("#foodList").scrollIntoView({block:"start"});
+});
+function renderFoodOld(){
   const done = store.get("okn-rv", {});
   const rvs = [];
   [...FOOD.tourist.days, ...FOOD.local.days].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([day,,list])=>list.forEach(s=>{ if(s.rv) rvs.push([day,s]); }));
   const nb = rvs.filter(([,s])=>s.bk).length;
-  $("#reserveBox").innerHTML = `<div class="reserve-box"><h3>要先訂位的 ${rvs.length} 家<span class="rv-count">已訂 ${nb}／${rvs.length}</span></h3><p>建議訂位時間寫在右邊。標「已訂位」的是已經確定的，大家都看得到；其他的訂好可以自己打勾（只存在你的手機上）。訂的時候說人數，並告知有人不吃牛。</p>
-    ${rvs.map(([day,s],i)=>`<div class="rv ${s.bk?'booked':''}">${s.bk?'<span class="rv-tick" aria-label="已訂位">✓</span>':`<input type="checkbox" id="rv${i}" data-k="${esc(s.n)}" ${done[s.n]?'checked':''}>`}<label ${s.bk?'':`for="rv${i}"`}>${esc(s.n)}${s.bk?'<em class="rv-ok">✓ 已訂位</em>':''}<small>${esc(day)}・${esc(s.meal)}${s.bk?'・'+esc(s.bk):''}</small></label><b style="font-family:var(--num);font-size:17px;color:var(--sun)">${s.at||""}</b></div>`).join("")}</div>`;
-  $("#foodList").innerHTML = d.days.map(([day,area,list])=>`<div class="fday">${esc(day)}<span>${esc(area)}</span></div>${list.map(shopHTML).join("")}`).join("");
+  $("#reserveBox").innerHTML = `<div class="reserve-box"><h3>已訂位店家</h3><p>點店名展開，看訂位時間和訂位截圖。</p>
+    ${rvs.map(([day,s],i)=>s.bk?`<details class="rv-d"><summary class="rv booked"><label>${esc(s.n)}<small>${esc(day)}・${esc(s.meal)}・${esc(s.bk)}</small></label><b style="font-family:var(--num);font-size:17px;color:#B5541E">${s.at||""}</b><svg class="chev"><use href="#i-chev"/></svg></summary><div class="rv-b">${s.img?`<img src="${esc(s.img)}" alt="${esc(s.n)} 訂位截圖" loading="lazy">`:'<p class="ph-none">訂位截圖還沒放上來</p>'}<dl class="info"><dt>訂位</dt><dd>${esc(day)}・${esc(s.bk)}</dd>${(s.info||[]).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div></details>`:`<div class="rv">${s.bk?'<span class="rv-tick" aria-label="已訂位">✓</span>':`<input type="checkbox" id="rv${i}" data-k="${esc(s.n)}" ${done[s.n]?'checked':''}>`}<label ${s.bk?'':`for="rv${i}"`}>${esc(s.n)}${s.bk?'<em class="rv-ok">✓ 已訂位</em>':''}<small>${esc(day)}・${esc(s.meal)}${s.bk?'・'+esc(s.bk):''}</small></label><b style="font-family:var(--num);font-size:17px;color:#B5541E">${s.at||""}</b></div>`).join("")}</div>`;
+  const fdays = days => days.map(([day,area,list])=>`<div class="fday">${esc(day)}<span>${esc(area)}</span></div>${list.map(shopHTML).join("")}`).join("");
+  $("#foodList").innerHTML = fdays(FOOD.tourist.days) + `<div class="page-h" style="padding-top:22px"><h2 style="font-size:22px">在地人常去</h2><p>${esc(FOOD.local.desc)}</p></div>` + fdays(FOOD.local.days) + `<div class="page-h" style="padding-top:22px"><h2 style="font-size:22px">YouTuber 推薦</h2><p>${esc(FOOD.yt.desc)}</p></div>` + fdays(FOOD.yt.days);
 }
-document.querySelector("#p-food .seg").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; foodV=b.dataset.v; store.set("okn-foodv",foodV); renderFood(); });
-$("#reserveBox").addEventListener("change", e=>{ const done=store.get("okn-rv",{}); done[e.target.dataset.k]=e.target.checked; store.set("okn-rv",done); });
+
+
 $("#foodList").addEventListener("click", async e=>{
   const b = e.target.closest("[data-copy]"); if(!b) return;
   try{ await navigator.clipboard.writeText(b.dataset.copy); toast("已複製日文名稱"); }catch(err){ toast(b.dataset.copy); }
@@ -1274,11 +1342,10 @@ $("#foodList").addEventListener("click", async e=>{
 
 function renderMust(){
   const done = store.get("okn-must", {});
-  $("#mustList").innerHTML = MUST.map(([id,t,w])=>`<li><input type="checkbox" id="m-${id}" data-id="${id}" ${done[id]?'checked':''}><label for="m-${id}">${esc(t)}<small>${esc(w)}</small></label></li>`).join("");
-  const n = MUST.filter(([id])=>done[id]).length;
-  $("#mustCount").textContent = `${n}/${MUST.length}`;
+  $("#mustList").innerHTML = MUST.map(([id,t,w])=>`<li><span>${esc(t)}<small>${esc(w)}</small></span></li>`).join("");
+  $("#mustCount").textContent = `${MUST.length} 樣`;
 }
-$("#mustList").addEventListener("change", e=>{ const d=store.get("okn-must",{}); d[e.target.dataset.id]=e.target.checked; store.set("okn-must",d); renderMust(); });
+
 
 /* ================= CHECKLIST ================= */
 function renderChecks(){
@@ -1287,31 +1354,39 @@ function renderChecks(){
     <li><input type="checkbox" id="c-${id}" data-id="${id}" ${done[id]?'checked':''}>
     <label for="c-${id}">${urg?'<span class="urgent">要盡快　</span>':''}${esc(t)}${sm?`<small>${esc(sm)}</small>`:''}</label></li>`).join("");
 }
-$("#checklist").addEventListener("change", e=>{
-  const done = store.get("okn-checks", {}); done[e.target.dataset.id] = e.target.checked; store.set("okn-checks", done);
-});
+
 
 /* ================= PHRASEBOOK ================= */
-const CATS = Object.keys(PHRASES);
-let curCat = "全部";
+const CATS = Object.keys(PHRASES).filter(c=>c!=="緊急" && c!=="沖繩方言");
+let curCat = CATS[0];
+const CAT_ICON = {
+ "全部":"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+ "基本招呼":"M4 5h16v11H9l-5 4V5zM8 10h8",
+ "餐廳":"M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.2 1.2-3 3.5-3 6v4h3",
+ "購物":"M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2",
+ "開車":"M5 16h14M6.5 16v2.5M17.5 16v2.5M4 16v-4l2-5h12l2 5v4M4 12h16",
+ "飯店":"M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M7 12a1.5 1.5 0 1 0 0-.01",
+ "緊急":"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 8v8M8 12h8",
+ "看懂告示牌":"M12 3v18M6 6h11l2 2.5-2 2.5H6zM9 21h6",
+ "沖繩方言":"M3 10c3-3 6 3 9 0s6 3 9 0M3 16c3-3 6 3 9 0s6 3 9 0"
+};
 function renderCats(){
-  $("#cats").innerHTML = ["全部",...CATS].map(c=>`<button class="chip" type="button" aria-pressed="${c===curCat}" data-c="${c}">${c}</button>`).join("");
+  $("#cats").innerHTML = CATS.map(c=>`<button class="chip" type="button" aria-pressed="${c===curCat}" data-c="${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${CAT_ICON[c]||CAT_ICON['全部']}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${c}</span></button>`).join("");
 }
 function phraseRow(p){
   const [zh,ja,ro,en] = p;
   return `<li class="ph"><button class="ph-main" type="button" data-show="${esc(ja)}" data-zh="${esc(zh)}">
-    <div class="ph-zh">${esc(zh)}</div><div class="ph-ja" lang="ja">${esc(ja)}</div><div class="ph-ro">${esc(ro)}</div><div class="ph-en">${esc(en)}</div></button>
-    <button class="ph-say" type="button" data-say="${esc(ja)}" aria-label="念出 ${esc(ja)}"><svg width="22" height="22"><use href="#i-speak"/></svg></button></li>`;
+    <div class="ph-l"><div class="ph-zh">${esc(zh)}</div><div class="ph-en" lang="en">${esc(en)}</div></div><div class="ph-r"><div class="ph-ja" lang="ja">${esc(ja)}</div><div class="ph-ro">${esc(ro)}</div></div></button></li>`;
 }
 function renderPhrases(){
   const q = $("#q").value.trim().toLowerCase();
-  const cats = curCat==="全部" ? CATS : [curCat];
+  const cats = q ? CATS : [curCat];
   let html = "", n = 0;
   cats.forEach(c=>{
     const list = PHRASES[c].filter(p => !q || p.join(" ").toLowerCase().includes(q));
     if (!list.length) return;
     n += list.length;
-    if (curCat==="全部" || q) html += `<div class="cat-h">${c}</div>`;
+    if (q) html += `<div class="cat-h">${c}</div>`;
     html += `<ul class="phrases">${list.map(phraseRow).join("")}</ul>`;
   });
   $("#phraseList").innerHTML = n ? html : `<div class="empty">找不到「${esc(q)}」，換個關鍵字試試。</div>`;
@@ -1410,6 +1485,11 @@ async function fetchLive(){
   }catch(e){ /* 沒網路或被擋：繼續用內建匯率 */ }
 }
 
+$("#tipTabs").addEventListener("click", e=>{
+  const b = e.target.closest("[data-jump]"); if(!b) return;
+  const h = document.getElementById(b.dataset.jump); if(h) h.closest(".block").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
 /* ================= ROUTER ================= */
 const PAGES = ["itinerary","food","tips","phrasebook","yen"];
 function route(){
@@ -1422,7 +1502,7 @@ function route(){
 window.addEventListener("hashchange", route);
 
 /* ================= INIT ================= */
-renderRoute(); renderDay(); renderFood(); renderMust(); renderChecks(); renderCats(); renderPhrases();
+renderRoute(); renderDay(); renderFood(); renderCats(); renderPhrases();
 setStatus(); calc("jpy"); renderRef(); fetchLive(); route();
 </script>
 </body>
