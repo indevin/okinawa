@@ -419,6 +419,7 @@ details[open] .chev{transform:rotate(180deg)}
     <button type="button" data-jump="t-drive">開車</button>
     <button type="button" data-jump="t-weather">氣溫</button>
     <button type="button" data-jump="t-flight">航班</button>
+    <button type="button" data-jump="t-pachinko">小鋼珠</button>
   </div>
 
 
@@ -497,6 +498,25 @@ details[open] .chev{transform:rotate(180deg)}
       <div class="pt r"><b>22:05</b><span>桃園 TPE（台灣時間）</span></div>
     </div>
     <p style="font-size:14px;color:var(--muted)">日本比台灣快 1 小時。回程 18:00 還車，約 18:30 到航廈（要辦退稅）。</p>
+  </div>
+
+  <div class="block">
+    <h3 id="t-pachinko">小鋼珠怎麼玩</h3>
+    <p>18 歲以上才能進。店裡很吵，遊戲區禁菸。<b>帶現金</b>，兌幣機多半只收現金。</p>
+    <div class="layers flow">
+      <div class="layer"><b>1 挑機台</b>新手選 <b>1 円パチンコ</b>或 <b>5 円スロット</b>，招牌會寫「1円」「4円」「20円」</div>
+      <div class="layer"><b>2 換鋼珠</b>鈔票塞進機台旁的兌幣機，按「貸出」，鋼珠掉進上方盤子</div>
+      <div class="layer"><b>3 打</b>轉右下角旋鈕調力道，讓鋼珠從左邊落下，掉進中間入口就開始轉盤</div>
+      <div class="layer"><b>4 中獎</b>三個圖案一樣是「大当たり」；畫面出現「右打ち」就把旋鈕轉到底打右邊</div>
+      <div class="layer"><b>5 結束</b>按呼叫鈕，或把鋼珠盒拿去計數機，拿收據</div>
+      <div class="layer"><b>6 換獎品</b>收據拿到櫃台換零食、飲料；換「特殊景品」可以到店外小窗口換現金</div>
+    </div>
+    <ul>
+      <li>換現金跟店員說「<b>特殊景品で</b>」（tokushu keihin de）。</li>
+      <li>看不懂規則就叫店員：「<b>すみません、遊び方を教えてください</b>」（請教我怎麼玩）。</li>
+      <li>打烊前約 30 分鐘停止換鋼珠。</li>
+      <li>1 円台贏了也多半只是換點零食，當作體驗就好。</li>
+    </ul>
   </div>
 
   <div class="block">
@@ -680,7 +700,12 @@ const DAYS = [
      info:[["英文名","Hotel Sakurano Familia Nago"],["入住","15:00–22:00（不能晚於 22:00）"],["櫃台","07:00–22:00"],["房型","雙床房 26 ㎡，兩張 160 cm Queen 床"],["停車","飯店自己的戶外停車場，一晚約 ¥500–700／台（各網站寫的不一樣，以現場為準）"],["設施","投幣洗衣機"]],
      tips:["櫃台 22:00 關，晚餐不要拖太晚。","直接停飯店的停車場，兩台車到櫃台說「車が2台あります」（有兩台車）。","預約不可退款，不能改日期。"],
      map:"ホテルさくらのファミリア名護",
-     foods:[["Blue Seal 名護店","睡前吃冰淇淋，營業到 22:00。"]]}
+     foods:[["Blue Seal 名護店","睡前吃冰淇淋，營業到 22:00。"]]},
+    {time:"20:30", kind:"stop", name:"小鋼珠：イースペース東江店", jp:"イースペース東江店", tag:"spot", stay:"玩到想回去為止（23:30 打烊）", sub:"從飯店開車約 2 分鐘",
+     intro:"名護東江的小鋼珠店（E Space Agarie）。先在飯店辦好入住、停好車，再過來玩。怎麼玩看「須知」的小鋼珠流程。",
+     info:[["營業","今天到 23:30（Google Maps）"],["進場","18 歲以上"],["付款","兌幣機多半只收現金，帶日幣"]],
+     tips:["櫃台 22:00 關，一定先 check-in 再出門。","新手選 1 円パチンコ或 5 円スロット，花少少錢玩比較久。","打烊前約 30 分鐘停止換鋼珠，要換獎品別拖到最後。","明天 07:55 退房，別玩太晚。"],
+     map:"イースペース東江店 名護"},
    ]},
  { date:"12/24", dow:"四", iso:"2026-12-24", area:"北部", title:"寧靜放鬆：美麗海水族館與海景",
    route:"名護 → 本部 → 古宇利島 → 那霸", stay:"那霸兩晚（Royal Park Iconic／Grand Consort 二選一）",
